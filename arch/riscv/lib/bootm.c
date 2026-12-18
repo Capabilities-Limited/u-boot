@@ -88,6 +88,8 @@ static void boot_jump_linux(struct bootm_headers *images, int flag)
 
 	if (IS_ENABLED(CONFIG_BOOT_LINUX_KERNEL_IN_CAP_PTR_MODE))
 		kernel_ptr = cheri_execution_mode_set(kernel_ptr, RISCV_CHERI_CAP_PTR_EXE_MODE);
+	else
+		kernel_ptr = cheri_execution_mode_set(kernel_ptr, RISCV_CHERI_INT_PTR_EXE_MODE);
 
 	kernel = (void (*)(ulong, void *))kernel_ptr;
 #else /* !__CHERI__ */
